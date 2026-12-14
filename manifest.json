@@ -9,7 +9,7 @@
                 "content.js"
             ],
             "matches": [
-                "https://auctions.yahoo.co.jp/my/bidding"
+                "*://*auctions.yahoo.co.jp/my/bidding"
             ]
         }
     ]
