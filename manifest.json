@@ -2,5 +2,15 @@
     "manifest_version": 3,
     "name": "Yahoo auction helper",
     "version": "0.0.1",
-    "description": "Useful tools for working with Yahoo auction"
+    "description": "Useful tools for working with Yahoo auction",
+    "content_scripts": [
+        {
+            "js": [
+                "content.js"
+            ],
+            "matches": [
+                "https://auctions.yahoo.co.jp/my/bidding"
+            ]
+        }
+    ]
 }
