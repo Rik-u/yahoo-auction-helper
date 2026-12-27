@@ -1,22 +1,3 @@
-function buildMessage() {
-  const entry = intercepted.findLast(c => Array.isArray(c.data?.items));
-  if (!entry) throw new Error("No item list captured yet");
-
-  let message = "ฝากเคสประมูล";
-  for (const item of entry.data.items) {
-    if (item.leftTime > 86400) continue;
-    const leftTime = item.leftTime * 1000;
-    const itemUrl = item.itemUrl;
-
-    const endTime = entry.interceptedAt + leftTime;
-    const endDate = new Date(endTime);
-    if (isTimeBetween(endDate, 7, 0, 18, 0)) {
-      message += ("\n\n" + itemUrl + "\n" + "กำหนดสิ้นสุด " + endDate.toLocaleString("sv-SE", { timeZone: "Asia/Bangkok" }));
-    }
-  }
-  return message;
-}
-
 function createFloatingMenu() {
   const host = document.createElement("div");
   const root = host.attachShadow({ mode: "open" }); // keeps site CSS out
@@ -39,25 +20,14 @@ function createFloatingMenu() {
     <div class="wrap">
       <button id="main">+</button>
       <div class="menu">
-        <button id="message">Generate message</button>
+        <button id="generateMessage">Generate message</button>
       </div>
     </div>`;
 
   const wrap = root.querySelector(".wrap");
   root.getElementById("main").onclick = () => wrap.classList.toggle("open");
 
-  const copy = async (button, getText) => {
-    const label = button.textContent;
-    try {
-      await navigator.clipboard.writeText(getText());
-      button.textContent = "Copied!";
-    } catch (err) {
-      button.textContent = err.message;
-    }
-    setTimeout(() => (button.textContent = label), 2000);
-  };
-
-  root.getElementById("message").onclick = e => copy(e.target, buildMessage);
+  root.getElementById("generateMessage").onclick = e => onClickGenerateMessageButton(e.target);
 
   document.body.appendChild(host);
 }
