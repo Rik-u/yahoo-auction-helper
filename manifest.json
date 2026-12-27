@@ -3,7 +3,7 @@
     "name": "Yahoo auction helper",
     "version": "0.1.1",
     "description": "Useful tools for working with Yahoo auction",
-    "content scripts": [
+    "content_scripts": [
       {
         "matches": ["*://*.auctions.yahoo.co.jp/*"],
         "js": ["scripts/redirect.js"]
