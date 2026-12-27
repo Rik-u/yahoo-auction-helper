@@ -12,7 +12,7 @@ function isTimeBetween(date, startHour, startMin, endHour, endMin) {
 }
 
 document.getElementById("generate").onclick = async () => {
-  let message = "ฝากเคสประมูล\n\n";
+  let message = "ฝากเคสประมูล";
   const status = document.getElementById("status");
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
@@ -29,7 +29,7 @@ document.getElementById("generate").onclick = async () => {
       const endTime = entry.interceptedAt + leftTime;
       const endDate = new Date(endTime);
       if (isTimeBetween(endDate, 7, 0, 18, 0)) {
-        message += (itemUrl + "\n" + "กำหนดสิ้นสุด " + endDate.toLocaleString("sv-SE", { timeZone: "Asia/Bangkok" }) + "\n\n");
+        message += ("\n\n" + itemUrl + "\n" + "กำหนดสิ้นสุด " + endDate.toLocaleString("sv-SE", { timeZone: "Asia/Bangkok" }));
       }
     }
 
