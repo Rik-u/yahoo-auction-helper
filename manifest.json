@@ -11,7 +11,7 @@
       "world": "MAIN"
     },
     {
-      "js":["services/bridge.js", "layouts/float.js", "utils/timeAndDate.js"],
+      "js":["services/bridge.js", "services/floatButtonController.js", "layouts/float.js", "utils/timeAndDate.js", "utils/text.js"],
       "matches": ["*://auctions.yahoo.co.jp/my/bidding"],
       "run_at":"document_start"
     },
