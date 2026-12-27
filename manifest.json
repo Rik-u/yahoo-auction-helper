@@ -1,12 +1,24 @@
 {
-    "manifest_version": 3,
-    "name": "Yahoo auction helper",
-    "version": "0.1.1",
-    "description": "Useful tools for working with Yahoo auction",
-    "content_scripts": [
-      {
-        "matches": ["*://auctions.yahoo.co.jp/*"],
-        "js": ["scripts/redirect.js"]
-      }
-    ]
+  "manifest_version": 3,
+  "name": "Yahoo auction helper",
+  "version": "0.2.0",
+  "description": "Useful tools for working with Yahoo auction",
+  "action": { "default_popup": "layouts/generateBidSummary/generateBidSummary.html" },
+  "content_scripts": [
+    {
+      "js": ["scripts/interceptResponse.js"],
+      "matches": ["*://auctions.yahoo.co.jp/my/bidding"],
+      "run_at":"document_start",
+      "world": "MAIN"
+    },
+    {
+      "js":["services/bridge.js"],
+      "matches": ["*://auctions.yahoo.co.jp/my/bidding"],
+      "run_at":"document_start"
+    },
+    {
+      "matches": ["*://auctions.yahoo.co.jp/*"],
+      "js": ["scripts/redirect.js"]
+    }
+  ]
 }
