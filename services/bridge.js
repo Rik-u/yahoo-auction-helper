@@ -8,5 +8,5 @@ window.addEventListener("message", (e) => {
 });
 
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
-  if (msg === "get") reply(captured);
+  if (msg === "get") reply(intercepted);
 });

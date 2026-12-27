@@ -1,4 +1,4 @@
-document.getElementById("generate").onclick = async () => {
+document.getElementById("log").onclick = async () => {
   const status = document.getElementById("status");
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
