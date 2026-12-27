@@ -1,3 +1,3 @@
 const onClickGenerateMessageButton = (target) => {
-  copy(target, buildMessage);
+  copyToClipboard(target, buildAuctionEndMessage);
 }

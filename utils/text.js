@@ -1,4 +1,4 @@
-const copy = async (button, getText) => {
+const copyToClipboard = async (button, getText) => {
   const label = button.textContent;
   try {
     await navigator.clipboard.writeText(getText());
@@ -9,7 +9,7 @@ const copy = async (button, getText) => {
   setTimeout(() => (button.textContent = label), 2000);
 };
 
-function buildMessage() {
+function buildAuctionEndMessage() {
   const entry = intercepted.findLast(c => Array.isArray(c.data?.items));
   if (!entry) throw new Error("No item list captured yet");
 
