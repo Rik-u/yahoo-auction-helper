@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Yahoo auction helper",
-  "version": "0.0.1",
+  "version": "0.2.0",
   "description": "Useful tools for working with Yahoo auction",
   "action": { "default_popup": "layouts/generateBidSummary/generateBidSummary.html" },
   "content_scripts": [
