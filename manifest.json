@@ -5,19 +5,19 @@
   "description": "Useful tools for working with Yahoo auction",
   "content_scripts": [
     {
-      "js": ["scripts/interceptResponse.js"],
+      "js": ["scripts/interceptBiddingsData.js"],
       "matches": ["*://auctions.yahoo.co.jp/my/bidding"],
       "run_at":"document_start",
       "world": "MAIN"
     },
     {
-      "js":["services/bridge.js", "layouts/float.js", "utils/timeAndDate.js"],
+      "js":["utils/timeAndDate.js", "utils/text.js", "services/bridge.js", "services/floatButtonController.js", "layouts/float.js" ],
       "matches": ["*://auctions.yahoo.co.jp/my/bidding"],
       "run_at":"document_start"
     },
     {
       "matches": ["*://auctions.yahoo.co.jp/*"],
-      "js": ["scripts/redirect.js"]
+      "js": ["scripts/redirectBidDone.js"]
     }
   ]
 }
