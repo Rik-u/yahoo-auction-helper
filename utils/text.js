@@ -27,3 +27,30 @@ function buildAuctionEndMessage() {
   }
   return message;
 }
+
+function buildAuctionLosingList() {
+  const entry = intercepted.findLast(c => Array.isArray(c.data?.items));
+  if (!entry) throw new Error("No item list captured yet");
+
+  const auctionList = [];
+  for (const item of entry.data.items) {
+    if (item.isHighestBidder == False) {
+      const auctionId = item.auctionId;
+      const itemUrl = item.itemUrl;
+      const leftTime = item.leftTime;
+      const currentPrice = item.price;
+
+      const auction = { auctionId, itemUrl, leftTime, currentPrice };
+      auctionList.push(auction);
+    }
+  }
+  console.log(auctionList);
+  /*
+  TODO:
+  Create new button
+  Create new panel on press
+  Populate with losing auctions (ID, Message, TimeLeft, current price)
+  Copy id and losing message button
+  Affix option (ครับ/ค่ะ)
+  */
+}
