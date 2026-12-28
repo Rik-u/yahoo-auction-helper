@@ -106,6 +106,9 @@ function createFloatingMenu() {
 
       /* on: solid white with blue icon */
       .options button.on { background: white; color: #2563eb; }
+      .options { flex-wrap: wrap; width: 110px; row-gap: 6px; }
+      .options-label { width: 100%; color: white; font-size: 12px; font-weight: bold; }
+      .panel { padding-bottom: 76px; }
     </style>
 
     <div class="wrap">
@@ -120,6 +123,7 @@ function createFloatingMenu() {
       <button id="closePanel" title="Close">×</button>
       <div class="panel-content"></div>
       <div class="options">
+        <span class="options-label">Message option</span>
         <button id="includePrice" class="on" title="ใส่ราคา">¥</button>
         <button id="includeTime" class="on" title="ใส่เวลา">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -229,8 +233,8 @@ function renderItems(content, list) {
     );
     card.dataset.endsAt = endsAt;
     card.dataset.price = price;
-    updateCard(card);
     content.appendChild(card);
+    updateCard(card);
   }
 }
 
@@ -263,6 +267,11 @@ function formatTimeLeft(secs) {
 
 function updateCard(card) {
   const secs = (Number(card.dataset.endsAt) - Date.now()) / 1000;
+
+  if (secs <= 0 && !card.classList.contains("done")) {
+      card.remove();
+      return;
+    }
 
   card.classList.toggle("critical", secs > 0 && secs <= 5 * 60);
   card.classList.toggle("urgent", secs > 5 * 60 && secs <= 10 * 60);

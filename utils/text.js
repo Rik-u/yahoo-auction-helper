@@ -45,9 +45,4 @@ function buildAuctionLosingList() {
     }
   }
   console.log(auctionList);
-  /*
-  TODO:
-  Adjustable message (Price,Time)
-  Red indicator (5 min)
-  */
 }
