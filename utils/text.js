@@ -47,11 +47,7 @@ function buildAuctionLosingList() {
   console.log(auctionList);
   /*
   TODO:
-  Create new button
-  Create new panel on press
-  Populate with losing auctions (ID, Message, TimeLeft, current price)
   Check for overflow
-  Copy id and losing message button
-  Affix option (ครับ/ค่ะ)
+  Yellow when near end
   */
 }
