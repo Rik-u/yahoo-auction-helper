@@ -6,13 +6,13 @@
   "content_scripts": [
     {
       "js": ["scripts/interceptBiddingsData.js"],
-      "matches": ["*://auctions.yahoo.co.jp/my/bidding"],
+      "matches": ["*://auctions.yahoo.co.jp/my/bidding*"],
       "run_at":"document_start",
       "world": "MAIN"
     },
     {
       "js":["utils/timeAndDate.js", "utils/text.js", "services/bridge.js", "services/floatButtonController.js", "layouts/float.js" ],
-      "matches": ["*://auctions.yahoo.co.jp/my/bidding"],
+      "matches": ["*://auctions.yahoo.co.jp/my/bidding*"],
       "run_at":"document_start"
     },
     {
