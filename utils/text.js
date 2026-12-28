@@ -48,6 +48,5 @@ function buildAuctionLosingList() {
   /*
   TODO:
   Check for overflow
-  Yellow when near end
   */
 }

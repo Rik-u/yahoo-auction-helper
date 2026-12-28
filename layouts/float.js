@@ -222,7 +222,6 @@ function updateCard(card) {
   label.textContent = `${formatTimeLeft(secs)} · ¥${Number(card.dataset.price).toLocaleString()}`;
 }
 
-
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", createFloatingMenu);
 } else {
