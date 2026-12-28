@@ -1,5 +1,22 @@
 const checkedIds = new Set();
 let selectedText = "ค่ะ";
+let includePrice = true;
+let includeTime = true;
+
+function buildLinkMessage(link, price, endsAt) {
+  let message = `${link} โดนนำ${selectedText}`;
+
+  if (includePrice) {
+    message += `\nราคาปัจจุบัน ¥${price.toLocaleString()}`;
+  }
+
+  if (includeTime) {
+    const secs = Math.max(0, (endsAt - Date.now()) / 1000);
+    message += `\nเหลือเวลา ${Math.floor(secs / 3600)}ชม. ${Math.floor((secs % 3600) / 60)}น.`;
+  }
+
+  return message;
+}
 
 function createFloatingMenu() {
   const host = document.createElement("div");
@@ -73,6 +90,25 @@ function createFloatingMenu() {
       .card button svg { vertical-align: middle; }
       .card.soon:not(.done)   { background: #fef08a; border-color: #eab308; }
       .card.urgent:not(.done) { background: #fdba74; border-color: #ea580c; }
+      .card.critical:not(.done) { background: #f87171; border-color: #b91c1c; }
+      .options { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 10px; }
+      .options button { position: relative; width: 32px; height: 32px; padding: 0;
+                        border-radius: 50%; border: 2px solid white; display: flex;
+                        align-items: center; justify-content: center;
+                        font-size: 16px; font-weight: bold;
+                        transition: background-color .25s, color .25s, scale .15s; }
+
+      /* off: blue with white icon and a slash */
+      .options button:not(.on) { background: #2563eb; color: white; }
+      .options button:not(.on)::after { content: ""; position: absolute; width: 30px;
+                                        height: 2px; background: white;
+                                        transform: rotate(-45deg); }
+
+      /* on: solid white with blue icon */
+      .options button.on { background: white; color: #2563eb; }
+      .options { flex-wrap: wrap; width: 110px; row-gap: 6px; }
+      .options-label { width: 100%; color: white; font-size: 12px; font-weight: bold; }
+      .panel { padding-bottom: 76px; }
     </style>
 
     <div class="wrap">
@@ -86,6 +122,17 @@ function createFloatingMenu() {
     <div class="panel">
       <button id="closePanel" title="Close">×</button>
       <div class="panel-content"></div>
+      <div class="options">
+        <span class="options-label">Message option</span>
+        <button id="includePrice" class="on" title="ใส่ราคา">¥</button>
+        <button id="includeTime" class="on" title="ใส่เวลา">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+          </svg>
+        </button>
+      </div>
       <button id="colorToggle" class="is-pink">
         <span class="blue">ครับ</span>
         <span class="pink">ค่ะ</span>
@@ -109,6 +156,12 @@ function createFloatingMenu() {
   };
 
   root.getElementById("closePanel").onclick = () => panel.classList.remove("show");
+
+  const priceButton = root.getElementById("includePrice");
+  const timeButton = root.getElementById("includeTime");
+
+  priceButton.onclick = () => (includePrice = priceButton.classList.toggle("on"));
+  timeButton.onclick = () => (includeTime = timeButton.classList.toggle("on"));
 
   colorToggle.onclick = () => {
     const isPink = colorToggle.classList.toggle("is-pink");
@@ -175,13 +228,13 @@ function renderItems(content, list) {
 
     card.append(
       makeRow(id, makeCopyButton(id)),
-      makeRow(link, makeCopyButton(() => `${link} โดนนำ${selectedText}\nราคาปัจจุบัน ¥${price.toLocaleString()}\nเหลือเวลา ${timeLeft}`)),
+      makeRow(link, makeCopyButton(() => buildLinkMessage(link, price, endsAt))),
       makeRow(`${timeLeft} left · ¥${price.toLocaleString()}`, check)
     );
     card.dataset.endsAt = endsAt;
     card.dataset.price = price;
-    updateCard(card);
     content.appendChild(card);
+    updateCard(card);
   }
 }
 
@@ -215,7 +268,13 @@ function formatTimeLeft(secs) {
 function updateCard(card) {
   const secs = (Number(card.dataset.endsAt) - Date.now()) / 1000;
 
-  card.classList.toggle("urgent", secs > 0 && secs <= 10 * 60);
+  if (secs <= 0 && !card.classList.contains("done")) {
+      card.remove();
+      return;
+    }
+
+  card.classList.toggle("critical", secs > 0 && secs <= 5 * 60);
+  card.classList.toggle("urgent", secs > 5 * 60 && secs <= 10 * 60);
   card.classList.toggle("soon", secs > 10 * 60 && secs <= 15 * 60);
 
   const label = card.querySelector(".row:last-child span");

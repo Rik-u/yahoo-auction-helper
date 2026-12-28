@@ -45,8 +45,4 @@ function buildAuctionLosingList() {
     }
   }
   console.log(auctionList);
-  /*
-  TODO:
-  Check for overflow
-  */
 }

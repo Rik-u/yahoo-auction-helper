@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Yahoo auction helper",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Useful tools for working with Yahoo auction",
   "content_scripts": [
     {
