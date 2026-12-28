@@ -47,6 +47,7 @@ function buildAuctionLosingList() {
   console.log(auctionList);
   /*
   TODO:
-  Check for overflow
+  Adjustable message (Price,Time)
+  Red indicator (5 min)
   */
 }
