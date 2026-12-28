@@ -27,3 +27,26 @@ function buildAuctionEndMessage() {
   }
   return message;
 }
+
+function buildAuctionLosingList() {
+  const entry = intercepted.findLast(c => Array.isArray(c.data?.items));
+  if (!entry) throw new Error("No item list captured yet");
+
+  const auctionList = [];
+  for (const item of entry.data.items) {
+    if (item.isHighestBidder == false) {
+      const auctionId = item.auctionId;
+      const itemUrl = item.itemUrl;
+      const leftTime = item.leftTime;
+      const currentPrice = item.price;
+
+      const auction = { auctionId, itemUrl, leftTime, currentPrice };
+      auctionList.push(auction);
+    }
+  }
+  console.log(auctionList);
+  /*
+  TODO:
+  Check for overflow
+  */
+}
