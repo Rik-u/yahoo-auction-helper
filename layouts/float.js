@@ -20,14 +20,16 @@ function createFloatingMenu() {
     <div class="wrap">
       <button id="main">+</button>
       <div class="menu">
-        <button id="generateMessage">Generate message</button>
+        <button id="generateAuctionEndMessage">Generate auction ends message</button>
+        <button id="generateLosingAuctions">Generate losing auctions</button>
       </div>
     </div>`;
 
   const wrap = root.querySelector(".wrap");
   root.getElementById("main").onclick = () => wrap.classList.toggle("open");
 
-  root.getElementById("generateMessage").onclick = e => onClickGenerateMessageButton(e.target);
+  root.getElementById("generateAuctionEndMessage").onclick = e => onClickGenerateAuctionEndMessageButton(e.target);
+  root.getElementById("generateLosingAuctions").onclick = e => onClickGenerateLosingAuctionButton(e.target);
 
   document.body.appendChild(host);
 }

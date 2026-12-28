@@ -34,7 +34,7 @@ function buildAuctionLosingList() {
 
   const auctionList = [];
   for (const item of entry.data.items) {
-    if (item.isHighestBidder == False) {
+    if (item.isHighestBidder == false) {
       const auctionId = item.auctionId;
       const itemUrl = item.itemUrl;
       const leftTime = item.leftTime;
@@ -50,6 +50,7 @@ function buildAuctionLosingList() {
   Create new button
   Create new panel on press
   Populate with losing auctions (ID, Message, TimeLeft, current price)
+  Check for overflow
   Copy id and losing message button
   Affix option (ครับ/ค่ะ)
   */
